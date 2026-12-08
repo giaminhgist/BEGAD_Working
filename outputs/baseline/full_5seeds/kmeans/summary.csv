@@ -1,0 +1,13 @@
+model,threshold_variant,metric,mean,ci_low,ci_high,ci_method,n_val_values,val_auc_sd,primary
+kmeans,youden,test_auc,0.5985992112063103,0.5129998764062867,0.68123930639642,subject_cluster_bootstrap_seedmean_stratified,,,False
+kmeans,youden,test_acc,0.567741935483871,0.5101108733131205,0.6258170280274985,subject_cluster_bootstrap_seedmean_stratified,,,False
+kmeans,youden,test_sen,0.6771929824561403,0.5774005376344086,0.7698252969951083,subject_cluster_bootstrap_seedmean_stratified,,,False
+kmeans,youden,test_spec,0.5193798449612402,0.4475356651232636,0.5940309563294638,subject_cluster_bootstrap_seedmean_stratified,,,False
+kmeans,youden,test_auc_foldmean,0.5990914545803658,,,descriptive_no_ci,,,False
+kmeans,youden,val_auc,0.6547982954545455,0.6335603585878791,0.6760362323212119,t_nominal_descriptive,20.0,0.04537881008648034,False
+kmeans,constrained,test_auc,0.5985992112063103,0.5129998764062867,0.68123930639642,subject_cluster_bootstrap_seedmean_stratified,,,True
+kmeans,constrained,test_acc,0.5580645161290322,0.49781429721647114,0.6212776757749217,subject_cluster_bootstrap_seedmean_stratified,,,True
+kmeans,constrained,test_sen,0.7052631578947368,0.6,0.8000877192982453,subject_cluster_bootstrap_seedmean_stratified,,,True
+kmeans,constrained,test_spec,0.49302325581395356,0.4173128407026045,0.5725190839694656,subject_cluster_bootstrap_seedmean_stratified,,,True
+kmeans,constrained,test_auc_foldmean,0.5990914545803658,,,descriptive_no_ci,,,True
+kmeans,constrained,val_auc,0.6547982954545455,0.6335603585878791,0.6760362323212119,t_nominal_descriptive,20.0,0.04537881008648034,True

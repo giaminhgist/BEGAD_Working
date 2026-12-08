@@ -1,0 +1,163 @@
+project_root: /home/hoang_giaminh190596/BEGAD_Working
+data_path: dataset/CN_MCI_features/participant_features.csv
+output_root: outputs/baseline
+folds:
+  dir: dataset/fold
+  data_hash_policy: warn
+cohort:
+  session_col: session_id
+  subject_col: subject_id
+  group_col: group_code
+  classes:
+    CN: 0
+    MCI: 1
+  meta_cols:
+  - session_id
+  - subject_id
+  - visit
+  - group
+  - group_code
+  - used_in_analysis
+features:
+  dictionary_path: dataset/CN_MCI_features/feature_dictionary.csv
+  expected_count: 125
+  check_dictionary: true
+  fail_on_infinite: true
+  tasks:
+  - KD_demo
+  - KD_1
+  - KD_2
+  - KD_3
+  - lukeminen_harj
+  - lukeminen_1
+  columns_per_task: 20
+seeds:
+- 777
+- 17
+- 7
+- 5
+- 1
+cv:
+  outer_folds: 4
+  inner_folds: 4
+  split_seed: 42
+threshold:
+  primary: constrained
+  variants:
+    constrained:
+      rule: youden_constrained
+      sen_min: 0.7
+      spec_min: 0.3
+    youden:
+      rule: youden
+bootstrap:
+  n: 2000
+  seed: 20261202
+n_jobs: 4
+save_models: true
+smoke:
+  seeds: 2
+  bootstrap_n: 50
+  first_grid_value: true
+models:
+  lr:
+    enabled: true
+    n_jobs: 1
+    params:
+      solver: liblinear
+      class_weight: balanced
+      max_iter: 2000
+    grid:
+      C:
+      - 0.01
+      - 0.1
+      - 1
+      - 10
+      l1_ratio:
+      - 0.0
+      - 1.0
+  svm:
+    enabled: true
+    n_jobs: 4
+    params:
+      class_weight: balanced
+      calib_folds: 4
+    grid:
+    - kernel:
+      - rbf
+      C:
+      - 0.1
+      - 1
+      - 10
+      gamma:
+      - scale
+      - 0.01
+      - 0.001
+    - kernel:
+      - linear
+      C:
+      - 0.01
+      - 0.1
+      - 1
+  rf:
+    enabled: true
+    n_jobs: 4
+    params:
+      n_estimators: 125
+      class_weight: balanced
+      min_samples_leaf: 3
+      n_jobs: 1
+    grid:
+      max_depth:
+      - 3
+      - null
+      max_features:
+      - sqrt
+      - 0.3
+  knn:
+    enabled: true
+    n_jobs: 1
+    params: {}
+    grid:
+      n_neighbors:
+      - 3
+      - 5
+      - 7
+      - 11
+      - 15
+      weights:
+      - uniform
+      - distance
+  kmeans:
+    enabled: true
+    n_jobs: 1
+    params: {}
+    grid:
+      n_clusters:
+      - 2
+      - 3
+      - 4
+      - 6
+      - 8
+  fnn:
+    enabled: true
+    n_jobs: 4
+    params:
+      max_epochs: 300
+      patience: 20
+      batch_size: 32
+      val_frac: 0.2
+      fixed_epochs: 100
+    grid:
+      hidden:
+      - - 16
+      - - 32
+        - 16
+      dropout:
+      - 0.2
+      - 0.5
+      weight_decay:
+      - 0.0001
+      - 0.01
+      lr:
+      - 0.001

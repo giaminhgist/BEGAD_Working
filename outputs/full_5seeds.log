@@ -1,0 +1,52 @@
+Cohort: 186 sessions, 144 subjects, 129 CN / 57 MCI
+Folds: /home/hoang_giaminh190596/BEGAD_Working/dataset/fold seed=42 outer=4 inner=4
+Bootstrap: n=2000 seed=20261202
+Experiment: /home/hoang_giaminh190596/BEGAD_Working/outputs/baseline/full_5seeds
+Models: ['lr', 'svm', 'rf', 'knn', 'kmeans', 'fnn'] seeds=[777, 17, 7, 5, 1] smoke=False
+== lr: running
+[lr] seed=777 done in 3.5s
+[lr] seed=17 done in 2.4s
+[lr] seed=7 done in 2.6s
+[lr] seed=5 done in 2.4s
+[lr] seed=1 done in 2.5s
+== lr: finished in 14.2s
+== svm: running
+[svm] seed=777 done in 24.2s
+[svm] seed=17 done in 16.5s
+[svm] seed=7 done in 20.6s
+[svm] seed=5 done in 20.1s
+[svm] seed=1 done in 19.9s
+== svm: finished in 102.1s
+== rf: running
+[rf] seed=777 done in 26.6s
+[rf] seed=17 done in 25.0s
+[rf] seed=7 done in 24.9s
+[rf] seed=5 done in 21.8s
+[rf] seed=1 done in 24.5s
+== rf: finished in 123.4s
+== knn: running
+[knn] seed=777 done in 2.4s
+[knn] seed=17 done in 2.4s
+[knn] seed=7 done in 3.1s
+[knn] seed=5 done in 2.6s
+[knn] seed=1 done in 2.9s
+== knn: finished in 14.1s
+== kmeans: running
+[kmeans] seed=777 fold=0: constrained floors not met; fallback Youden
+[kmeans] seed=777 done in 4.1s
+[kmeans] seed=17 fold=0: constrained floors not met; fallback Youden
+[kmeans] seed=17 done in 4.2s
+[kmeans] seed=7 fold=0: constrained floors not met; fallback Youden
+[kmeans] seed=7 done in 3.0s
+[kmeans] seed=5 done in 3.3s
+[kmeans] seed=1 fold=0: constrained floors not met; fallback Youden
+[kmeans] seed=1 done in 3.3s
+== kmeans: finished in 18.7s
+== fnn: running
+[fnn] seed=777 done in 28.3s
+[fnn] seed=17 done in 22.7s
+[fnn] seed=7 done in 32.6s
+[fnn] seed=5 done in 32.9s
+[fnn] seed=1 done in 34.2s
+== fnn: finished in 151.5s
+Summary: /home/hoang_giaminh190596/BEGAD_Working/outputs/baseline/full_5seeds/summary_all.csv
